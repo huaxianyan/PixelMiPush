@@ -56,7 +56,7 @@ object FakeHmsSignature {
         } catch (e: NoSuchMethodError) {
             XLog.d(TAG, "tryHookVerifyApkHash: NoSuchMethodError")
         } catch (e: Throwable) {
-            //ignore
+            // Best effort: a failed hook must not break the app.
         }
     }
 }

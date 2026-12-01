@@ -24,7 +24,6 @@ class HookSystemService {
                 XLog.d(TAG, "onStart invoked")
                 val context = thisObject.callMethod("getContext") as Context
                 ProcessContext.attach(context)
-                //KeepHmsAlive(context).start()
                 val stubClass = thisObject.get<Any>("mService").javaClass
                 hookPermission(stubClass)
                 hookSystemReadyFlag(stubClass)
@@ -35,7 +34,7 @@ class HookSystemService {
         classNotificationManagerService.hookMethod("isPackageSuspendedForUser", String::class.java, Int::class.java) {
             doBefore {
                 if (Binder.getCallingUid() == 1000) {
-                    //suspend app can not show notification, fake its state
+                    // Suspended apps cannot post notifications, so report them as not suspended.
                     result = false
                 }
             }

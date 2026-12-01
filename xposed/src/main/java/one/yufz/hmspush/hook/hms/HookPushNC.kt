@@ -32,10 +32,6 @@ object HookPushNC {
     fun hook(classLoader: ClassLoader) {
         XLog.d(TAG, "hookPushNC() called with: classLoader = $classLoader")
 
-//        FakeHsf.hook(classLoader)
-
-//        PushSignWatcher.watch()
-
         val classNotificationManager = classLoader.findClass(TargetClass)
 
         try {

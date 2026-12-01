@@ -19,7 +19,6 @@ open class Common : IFakeDevice {
     private fun fakeClass(loadedPackage: LoadedPackage) {
         var isMIUI = false
         try {
-            // check MIUI environment
             Class.forName("miui.os.Build", false, loadedPackage.classLoader)
             isMIUI = true
         } catch (_: Throwable) {

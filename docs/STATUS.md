@@ -135,3 +135,13 @@
 - 展示图标由现有启动图标的路径、变换和颜色转换为静态 SVG，注明源文件，没有重新设计图案或读取截图。模块设置位于配套框架，未借用框架页面图片代表模块界面
 - 文档完成中文排版、句长、相对链接与锚点检查，图标 XML 结构及其与原始图形数据的一致性检查通过。纯文档改动不构建 APK，不运行设备测试
 - 初次整理保留在本地 docs/readme-refresh，提交 420355b。用户查看仓库主页后确认需要同步，随后授权全部文档改动合入并推送 master。框架仓库已与远端一致，本轮只同步模块文档，两个项目的正式版本与附件保持不变
+
+## STATUS-015：按注释规范清理全仓库注释
+
+- 规则与框架仓库一致：默认不写注释，必须写时只用英文、只写原因，不复述代码。本轮覆盖所有 git 跟踪的代码与配置文件，含 kt、java、xml、gradle、pro、ps1、py、yml、aidl 与 properties
+- 现状盘点：本仓库没有模板作者／日期标记，没有 TODO／FIXME，中文注释只有 8 行。改动量为 14 个文件、增 12 行删 106 行
+- 删除：三份 `proguard-rules.pro` 的 Android Studio 模板（无任何实际 keep 规则，文件保留为空）；`gradle.properties` 的模板说明与被注释掉的 `org.gradle.parallel`；`build.gradle` 首行模板注释；`HookPushNC` 的 `FakeHsf.hook`／`PushSignWatcher.watch`、`HookSystemService` 的 `KeepHmsAlive(context).start()`、`SystemNotificationManager` 里 4 行曾尝试过的实现；两个 `.aidl` 的文件名复述注释
+- 改写：`SystemNotificationManager` 3 行中文与 `scripts/verify_release_notes.py` 5 行中文改英文；`//ignore`、`//suspend app can not show notification`、`//Samsung One UI 7 delete this method` 改成写原因的英文
+- 保留：`HookPushNC`、`NmsPermissionHooker` 等方法签名注释（被 hook 的外部 AIDL 签名，代码里不存在这些信息）、`FakeProperty` 的 SPDX 与上游归属头、`HookPixelSystemUI`／`ModernXposedMod`／`FakeProperty` 的「为什么」注释
+- `FakeHsf` 与 `KeepHmsAlive` 在 2022-12-12 的 `d1274af`、`d209efa` 起已无调用点，全仓库无引用、无 Manifest 注册、无反射加载。用户确认本轮保留这两个类，不删除
+- 验证：`:app:assembleDebug`、`:xposed:assembleDebug`、`:common:assembleDebug` 通过；全仓库中文注释 0 行；改动文件无混合换行

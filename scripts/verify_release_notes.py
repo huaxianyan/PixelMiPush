@@ -22,7 +22,7 @@ import re
 import sys
 from pathlib import Path
 
-# 新功能与问题修复分开描述，至少出现其中一节
+# Features and fixes are described separately; at least one section must exist
 FEATURE_HEADINGS = ("## 新功能", "## 新特性", "## 新增功能")
 FIX_HEADINGS = ("## 问题修复", "## 修复", "## Bug 修复", "## 缺陷修复")
 DEFAULT_FORBIDDEN_HEADINGS = (
@@ -31,9 +31,9 @@ DEFAULT_FORBIDDEN_HEADINGS = (
     "## 构建与兼容范围",
     "## 兼容边界",
 )
-# 身份节至多出现一个，通常由工作流追加
+# At most one identity section, usually appended by the workflow
 IDENTITY_HEADINGS = ("## 版本信息", "## 构建信息")
-# 指向仓库内某个标签下的文档，例如 /blob/v0.2.0/docs/architecture.md
+# Points at a document under a tag, e.g. /blob/v0.2.0/docs/architecture.md
 DEFAULT_LINK_PATTERN = r"/blob/v[^/\s]+/"
 DEFAULT_NOTES_DIR = "docs/release-notes"
 DEFAULT_MAX_LINES = 40
@@ -109,7 +109,7 @@ def check(path, feature_headings, fix_headings, forbidden, identity, link_re, ma
             "%s: keep only one version/build identity section, found %r"
             % (path, identity_hits))
 
-    # 新功能与问题修复分开描述，至少出现其中一节
+    # Features and fixes are described separately; at least one section must exist
     feature_body = section_body(lines, feature_headings)
     fix_body = section_body(lines, fix_headings)
     if feature_body is None and fix_body is None:
@@ -118,7 +118,7 @@ def check(path, feature_headings, fix_headings, forbidden, identity, link_re, ma
             "describe new features and bug fixes separately"
             % (path, feature_headings[0], fix_headings[0]))
     for headings in (feature_headings, fix_headings):
-        # 检查每个出现的分类标题，避免只检查第一个而漏掉空节。
+        # Check every heading that appears, so an empty later section is not missed.
         for heading in headings:
             body = section_body(lines, (heading,))
             if body is not None and not any(

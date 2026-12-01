@@ -127,21 +127,17 @@ object SystemNotificationManager {
     ) {
         XLog.d(TAG, "createNotificationChannelGroups() called with: packageName = $packageName, groups = $groups")
 
-        // 无法指定 uid，调用成功也不会生效
+        // The AIDL takes no uid, so a successful call still has no effect.
         // void createNotificationChannelGroups(String pkg, in ParceledListSlice channelGroupList);
-        // val list = XposedHelpers.findConstructorExact("android.content.pm.ParceledListSlice", null, List::class.java)
-        //     .newInstance(groups)
-        // notificationManager.callMethod("createNotificationChannelGroups", packageName, list)
 
         groups.forEach {
             it.setField("mName", "Mi Push", String::class.java)
 
-            // 无法 hook
+            // Cannot be hooked; see the signature below.
             // void createNotificationChannelGroup(String pkg, int uid, NotificationChannelGroup group, boolean fromApp, boolean fromListener)
-            // notificationManager.callMethod("createNotificationChannelGroup", packageName, getUid(packageName), it, true, false)
             try {
                 // void updateNotificationChannelGroupForPackage(String pkg, int uid, in NotificationChannelGroup group);
-                // 因 createNotificationChannelGroup 的 fromApp 为 false，首次创建会产生 NullPointerException
+                // fromApp is false for createNotificationChannelGroup, so the first creation throws a NullPointerException.
                 notificationManager.callMethod(
                     "updateNotificationChannelGroupForPackage",
                     packageName,
@@ -149,7 +145,7 @@ object SystemNotificationManager {
                     it
                 )
             } catch (e: Throwable) {
-                // ignore
+                // Ignored: the first creation calls isBlocked() on a null object.
                 // Attempt to invoke virtual method 'boolean android.app.NotificationChannelGroup.isBlocked()' on a null object reference
             }
         }

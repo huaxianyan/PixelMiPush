@@ -119,7 +119,7 @@ object NmsPermissionHooker {
                         callback = deleteNotificationChannelHook
                     )
             } catch (e: NoSuchMethodError) {
-                //Samsung One UI 7 delete this method
+                // Samsung One UI 7 removed this method.
                 XLog.d(TAG, "hook deleteNotificationChannel error, NoSuchMethodError")
             }
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

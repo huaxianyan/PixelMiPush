@@ -1,4 +1,3 @@
-// HmsPushInterface.aidl
 package one.yufz.hmspush.common;
 
 import one.yufz.hmspush.common.model.models;
